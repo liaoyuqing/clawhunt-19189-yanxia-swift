@@ -1,0 +1,14 @@
+﻿验收目标: E:\AI接单\Clawhunt\delivery\work\19189\02-start
+套件: regression | 预期: pass | 文件: regression/regression.test.mjs
+✔ 公开元数据、巢箱列表与片区/占巢筛选回归 (828.6444ms)
+✔ 登录、本人会话、错误口令与退出登录 (292.546ms)
+✔ 巢箱详情、往季档案与错误编号回归 (32.7971ms)
+✔ 公共进度聚合与列表数量一致 (6.0769ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ duration_ms 7705.7573
+套件全部通过：regression

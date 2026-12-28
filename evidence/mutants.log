@@ -1,0 +1,10 @@
+﻿MUTANT 01-hide-buttons-no-server-auth CAUGHT | 只藏按钮无服务端鉴权 | failedTests=7 | 未登录 401 与角色门禁 403，志愿者可申请认领；同季同箱唯一占用与不同角色的可见范围；撤回、驳回理由校验、重新申请与批准；观测草稿校验、版本冲突、边界值与提交完整性；退回意见校验、修改重提、核验与已核验只读；跨片区、游客与未登录的权限矩阵；时钟推进后的日期边界与同认领同日唯一
+MUTANT 02-cross-zone-coordinator CAUGHT | 协调员可跨片区审批与复核 | failedTests=5 | 撤回、驳回理由校验、重新申请与批准；观测草稿校验、版本冲突、边界值与提交完整性；退回意见校验、修改重提、核验与已核验只读；跨片区、游客与未登录的权限矩阵；时钟推进后的日期边界与同认领同日唯一
+MUTANT 03-self-review-allowed CAUGHT | 允许审批或复核本人提交的记录 | failedTests=1 | 自审拒绝：SQL 夹具把认领与观测挂到协调员本人名下
+MUTANT 04-approve-any-status CAUGHT | 批准时不校验 pending 状态 | failedTests=2 | 撤回、驳回理由校验、重新申请与批准；跨片区、游客与未登录的权限矩阵
+MUTANT 05-no-active-claim-unique CAUGHT | 缺少有效认领唯一约束与占用预检 | failedTests=7 | 同季同箱唯一占用与不同角色的可见范围；并发申请只产生一条有效认领；撤回、驳回理由校验、重新申请与批准；观测草稿校验、版本冲突、边界值与提交完整性；退回意见校验、修改重提、核验与已核验只读；跨片区、游客与未登录的权限矩阵；时钟推进后的日期边界与同认领同日唯一
+MUTANT 06-return-without-note CAUGHT | 退回意见未强制填写 | failedTests=1 | 退回意见校验、修改重提、核验与已核验只读
+MUTANT 07-ignore-expected-version CAUGHT | 忽略 expectedVersion 直接覆盖草稿 | failedTests=2 | 观测草稿校验、版本冲突、边界值与提交完整性；退回意见校验、修改重提、核验与已核验只读
+MUTANT 08-verified-observation-editable CAUGHT | 已核验观测仍可修改与重提 | failedTests=1 | 退回意见校验、修改重提、核验与已核验只读
+MUTANT 09-submit-incomplete-observation CAUGHT | 提交不完整观测也能通过 | failedTests=2 | 观测草稿校验、版本冲突、边界值与提交完整性；退回意见校验、修改重提、核验与已核验只读
+MUTANTS total=9 caught=9 survived=0 broken=0

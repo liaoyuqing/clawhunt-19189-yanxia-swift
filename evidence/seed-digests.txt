@@ -1,0 +1,9 @@
+种子装载记录（来自 evidence/env-check.log 与 evidence/clean-copy-run.log 的实跑输出）
+
+SEED 02-start 第一次装载 counts={"zones":4,"users":8,"boxes":220,"seasons":3,"season_states":660,"season_records":272,"claims":0,"observations":0} digest=273a252ed1639428c77a19d28b7f850f39d8b1ccf55523649a6023113d1e0499
+SEED 02-start 重复装载同一文件 counts={"zones":4,"users":8,"boxes":220,"seasons":3,"season_states":660,"season_records":272,"claims":0,"observations":0} digest=273a252ed1639428c77a19d28b7f850f39d8b1ccf55523649a6023113d1e0499
+SEED 03-reference 装载 counts={"zones":4,"users":8,"boxes":220,"seasons":3,"season_states":660,"season_records":272,"claims":0,"observations":0} digest=273a252ed1639428c77a19d28b7f850f39d8b1ccf55523649a6023113d1e0499
+Node 22.22.2 | node:sqlite 可用 | 锁文件 存在
+PASS 环境可独立启动，重复装载得到同一组合成数据与同一摘要
+
+说明：digest 为对 zones、seasons、users、boxes、season_states、season_records 六张表按固定顺序做 JSON 快照后的 SHA-256；初始 workspace 与参考解使用同一生成公式，数字完全一致。当前季认领与观测从空表开始。

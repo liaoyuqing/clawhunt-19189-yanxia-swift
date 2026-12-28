@@ -1,0 +1,15 @@
+node_modules/
+dist/
+data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+clean/
+.work/
+REVIEW.md
+REVIEW-ROUND-*.md
+BLOCKER.md
+REQUIREMENT.md
+problem.json
+session-id.txt
+*.log.tmp

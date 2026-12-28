@@ -1,0 +1,13 @@
+AC 与实测证据对照（本地保守卫生记录；字段：AC | 检查项 | 预期 | 实测 | 证据路径）
+
+AC1 | 五区题包：任务说明/初始 workspace/参考解/verifier/来源授权齐全 | verify:package 退出 0，TASK 含要素与正常/失败案例 | PASS，33 项文件、89 个文本扫描，无密钥形态与禁词命中 | evidence/package-check.log；01-task/TASK.md；README.md
+AC1 | 初始 workspace 可启动但缺新模块 | 既有公开接口可用；认领写接口 404；allowedActions 字段不存在 | smoke 3/3 通过；feature 预期失败且实际失败 | evidence/smoke-start.log；evidence/feature-start.log
+AC1 | 参考解完整 | 认领/观测/审批/复核/冲突处理全部实现 | 参考解 16/16 通过；独立 API 11 项覆盖状态机与冲突；UI 1 条完整流程 | evidence/reference-run.log
+AC2 | 干净副本独立安装、构建、测试 | npm ci 退出 0；package/env 0；reference all 16/16；alt all 16/16 | 实测全部退出 0（Node 22.22.2 / npm 11.12.1） | evidence/clean-copy-run.log
+AC2 | 种子可重复装载、时钟可注入 | 三次装载同摘要；YANXIA_TODAY 可推进日期并通过边界测试 | digest 273a252ed1639428c77a19d28b7f850f39d8b1ccf55523649a6023113d1e0499 三次一致；推进至 2026-06-20 的边界用例通过 | evidence/env-check.log；evidence/seed-digests.txt；evidence/reference-run.log
+AC3 | 功能+回归+正确性+性能/交互 | 回归 4/4；API 11/11；Playwright 1/1；查询 SQL 次数常数级 | 回归 4/4、API 11/11、UI 1/1；GET /api/boxes 为 4 次 SQL，55 箱 7 次请求中位约 4.5ms（具体见日志 PERF 行） | evidence/reference-run.log；04-verifier/REVIEW.md；evidence/screenshots/
+AC3 | verifier 独立设计复核声明 | REVIEW.md 记录依据、用例矩阵、变异体、限制与独立性边界 | 已记录；如实披露未取得独立第三方签名 | 04-verifier/REVIEW.md
+AC4 | 初始/半成品不通过 | 02-start feature 失败；9 个变异体全部被捕获 | feature 退出 1（预期失败已满足）；MUTANTS total=9 caught=9 survived=0 broken=0 | evidence/feature-start.log；evidence/mutants.log
+AC4 | 不同正确实现均通过 | 等价实现（串行写队列+条件更新；hook 乐观快照后重取）全部通过 | alt 16/16 通过；干净副本中再次通过 | evidence/alt-run.log；evidence/clean-copy-run.log；04-verifier/equivalents/alt/
+AC5 | 来源与授权 | PROVENANCE、第三方清单、MIT 与 CC BY 4.0 文本齐全 | 存在且 verify:package 通过；全部素材/数据/代码为原创合成，无真实数据与有效凭证 | 05-provenance/PROVENANCE.md；05-provenance/THIRD-PARTY-NOTICES.md；05-provenance/LICENSES/
+交互截图 | 7 张真实浏览器截图 | 文件非空且画面与测试步骤一致 | 01 游客详情；02 协调员批准后；03 志愿者草稿；04 冲突保留输入；05 协调员已退回；06 协调员已核验；07 志愿者最终只读与进度刷新 | evidence/screenshots/01..07*.png

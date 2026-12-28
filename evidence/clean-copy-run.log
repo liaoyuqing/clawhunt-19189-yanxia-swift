@@ -1,0 +1,81 @@
+﻿===== clean-ci.log =====
+
+added 141 packages in 2m
+===== clean-package.log =====
+五区: 01-task OK | 02-start OK | 03-reference OK | 04-verifier OK | 05-provenance OK
+文件清单: 33 项；扫描文本文件: 90 个
+PASS 五区题包完整，无密钥形态与交付禁词命中
+===== clean-env.log =====
+SEED 02-start 第一次装载 counts={"zones":4,"users":8,"boxes":220,"seasons":3,"season_states":660,"season_records":272,"claims":0,"observations":0} digest=273a252ed1639428c77a19d28b7f850f39d8b1ccf55523649a6023113d1e0499
+SEED 02-start 重复装载同一文件 counts={"zones":4,"users":8,"boxes":220,"seasons":3,"season_states":660,"season_records":272,"claims":0,"observations":0} digest=273a252ed1639428c77a19d28b7f850f39d8b1ccf55523649a6023113d1e0499
+SEED 03-reference 装载 counts={"zones":4,"users":8,"boxes":220,"seasons":3,"season_states":660,"season_records":272,"claims":0,"observations":0} digest=273a252ed1639428c77a19d28b7f850f39d8b1ccf55523649a6023113d1e0499
+Node 22.22.2 | node:sqlite 可用 | 锁文件 存在
+PASS 环境可独立启动，重复装载得到同一组合成数据与同一摘要
+node : (node:54304) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+所在位置 行:1 字符: 633
++ ... TEXITCODE); node 04-verifier/env-check.mjs *> (Join-Path $ev 'clean-e ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:54304) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)
+===== clean-reference-all.log =====
+验收目标: E:\AI接单\Clawhunt\delivery\work\19189-clean\03-reference
+套件: all | 预期: pass | 文件: regression/regression.test.mjs, api/workflow.test.mjs, ui/flow.test.mjs
+(node:49612) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 公开基线与查询计数头 (1421.7184ms)
+✔ 未登录 401 与角色门禁 403，志愿者可申请认领 (458.2585ms)
+✔ 同季同箱唯一占用与不同角色的可见范围 (536.7864ms)
+✔ 并发申请只产生一条有效认领 (184.0869ms)
+✔ 撤回、驳回理由校验、重新申请与批准 (239.8649ms)
+✔ 观测草稿校验、版本冲突、边界值与提交完整性 (321.1321ms)
+✔ 退回意见校验、修改重提、核验与已核验只读 (200.0921ms)
+✔ 自审拒绝：SQL 夹具把认领与观测挂到协调员本人名下 (42.2318ms)
+✔ 跨片区、游客与未登录的权限矩阵 (73.2556ms)
+✔ 时钟推进后的日期边界与同认领同日唯一 (2432.3734ms)
+PERF api.list zone=1 boxes=55 runs=7 medianMs=6.33 maxMs=10.44 sqlCounts=4
+✔ 性能观察：220 箱列表耗时与 SQL 次数（宽松上限） (57.4457ms)
+✔ 公开元数据、巢箱列表与片区/占巢筛选回归 (1846.7632ms)
+✔ 登录、本人会话、错误口令与退出登录 (381.231ms)
+✔ 巢箱详情、往季档案与错误编号回归 (43.2462ms)
+✔ 公共进度聚合与列表数量一致 (6.9932ms)
+✔ 完整角色流程：筛选、登录、申请、审批、观测、退回重提、核验与冲突 (23733.0407ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ duration_ms 41983.3714
+套件全部通过：all
+===== clean-alt.log =====
+验收目标: E:\AI接单\Clawhunt\delivery\work\19189-clean\04-verifier\equivalents\alt
+套件: all | 预期: pass | 文件: regression/regression.test.mjs, api/workflow.test.mjs, ui/flow.test.mjs
+(node:26912) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 公开基线与查询计数头 (646.2088ms)
+✔ 未登录 401 与角色门禁 403，志愿者可申请认领 (373.0044ms)
+✔ 同季同箱唯一占用与不同角色的可见范围 (252.5344ms)
+✔ 并发申请只产生一条有效认领 (140.4351ms)
+✔ 撤回、驳回理由校验、重新申请与批准 (172.1507ms)
+✔ 观测草稿校验、版本冲突、边界值与提交完整性 (191.6428ms)
+✔ 退回意见校验、修改重提、核验与已核验只读 (107.072ms)
+✔ 自审拒绝：SQL 夹具把认领与观测挂到协调员本人名下 (30.711ms)
+✔ 跨片区、游客与未登录的权限矩阵 (55.5408ms)
+✔ 时钟推进后的日期边界与同认领同日唯一 (1043.1727ms)
+PERF api.list zone=1 boxes=55 runs=7 medianMs=6.26 maxMs=8.82 sqlCounts=4
+✔ 性能观察：220 箱列表耗时与 SQL 次数（宽松上限） (52.3859ms)
+✔ 公开元数据、巢箱列表与片区/占巢筛选回归 (619.1218ms)
+✔ 登录、本人会话、错误口令与退出登录 (264.8958ms)
+✔ 巢箱详情、往季档案与错误编号回归 (24.8922ms)
+✔ 公共进度聚合与列表数量一致 (5.125ms)
+✔ 完整角色流程：筛选、登录、申请、审批、观测、退回重提、核验与冲突 (19955.0318ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ duration_ms 31636
+套件全部通过：all

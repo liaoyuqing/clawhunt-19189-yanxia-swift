@@ -1,0 +1,29 @@
+﻿验收目标: E:\AI接单\Clawhunt\delivery\work\19189\04-verifier\equivalents\alt
+套件: all | 预期: pass | 文件: regression/regression.test.mjs, api/workflow.test.mjs, ui/flow.test.mjs
+(node:48464) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 公开基线与查询计数头 (613.4378ms)
+✔ 未登录 401 与角色门禁 403，志愿者可申请认领 (544.1994ms)
+✔ 同季同箱唯一占用与不同角色的可见范围 (353.0774ms)
+✔ 并发申请只产生一条有效认领 (220.0862ms)
+✔ 撤回、驳回理由校验、重新申请与批准 (309.3998ms)
+✔ 观测草稿校验、版本冲突、边界值与提交完整性 (419.7714ms)
+✔ 退回意见校验、修改重提、核验与已核验只读 (176.2176ms)
+✔ 自审拒绝：SQL 夹具把认领与观测挂到协调员本人名下 (32.0205ms)
+✔ 跨片区、游客与未登录的权限矩阵 (61.5902ms)
+✔ 时钟推进后的日期边界与同认领同日唯一 (2902.8873ms)
+PERF api.list zone=1 boxes=55 runs=7 medianMs=4.09 maxMs=6.00 sqlCounts=4
+✔ 性能观察：220 箱列表耗时与 SQL 次数（宽松上限） (34.6455ms)
+✔ 公开元数据、巢箱列表与片区/占巢筛选回归 (704.9727ms)
+✔ 登录、本人会话、错误口令与退出登录 (325.7895ms)
+✔ 巢箱详情、往季档案与错误编号回归 (29.4198ms)
+✔ 公共进度聚合与列表数量一致 (7.506ms)
+✔ 完整角色流程：筛选、登录、申请、审批、观测、退回重提、核验与冲突 (28585.5912ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ duration_ms 60583.018
+套件全部通过：all

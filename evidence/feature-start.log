@@ -1,0 +1,152 @@
+﻿验收目标: E:\AI接单\Clawhunt\delivery\work\19189\02-start
+套件: feature | 预期: fail | 文件: api/workflow.test.mjs, ui/flow.test.mjs
+(node:42416) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 公开基线与查询计数头 (1094.2945ms)
+✖ 未登录 401 与角色门禁 403，志愿者可申请认领 (17.1128ms)
+✖ 同季同箱唯一占用与不同角色的可见范围 (517.972ms)
+✖ 并发申请只产生一条有效认领 (139.0343ms)
+✖ 撤回、驳回理由校验、重新申请与批准 (7.1132ms)
+✖ 观测草稿校验、版本冲突、边界值与提交完整性 (117.8143ms)
+✖ 退回意见校验、修改重提、核验与已核验只读 (2.2296ms)
+✖ 自审拒绝：SQL 夹具把认领与观测挂到协调员本人名下 (6.8379ms)
+✖ 跨片区、游客与未登录的权限矩阵 (2.3405ms)
+✖ 时钟推进后的日期边界与同认领同日唯一 (1.6761ms)
+PERF api.list zone=1 boxes=55 runs=7 medianMs=7.38 maxMs=17.26 sqlCounts=3
+✔ 性能观察：220 箱列表耗时与 SQL 次数（宽松上限） (80.6627ms)
+✖ 完整角色流程：筛选、登录、申请、审批、观测、退回重提、核验与冲突 (6532.7324ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 2
+ℹ fail 10
+ℹ cancelled 0
+ℹ skipped 0
+ℹ duration_ms 26533.9609
+
+✖ failing tests:
+
+test at api\workflow.test.mjs:66:1
+✖ 未登录 401 与角色门禁 403，志愿者可申请认领 (17.1128ms)
+  AssertionError [ERR_ASSERTION]: status for {"error":{"code":"NOT_FOUND","message":"接口不存在"}}
+  
+  404 !== 401
+  
+      at expectError (file:///E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19189/04-verifier/api/workflow.test.mjs:37:10)
+      at TestContext.<anonymous> (file:///E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19189/04-verifier/api/workflow.test.mjs:68:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 401,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\workflow.test.mjs:90:1
+✖ 同季同箱唯一占用与不同角色的可见范围 (517.972ms)
+  AssertionError [ERR_ASSERTION]: status for {"error":{"code":"NOT_FOUND","message":"接口不存在"}}
+  
+  404 !== 409
+  
+      at expectError (file:///E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19189/04-verifier/api/workflow.test.mjs:37:10)
+      at TestContext.<anonymous> (file:///E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19189/04-verifier/api/workflow.test.mjs:96:3)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 404,
+    expected: 409,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\workflow.test.mjs:132:1
+✖ 并发申请只产生一条有效认领 (139.0343ms)
+  AssertionError [ERR_ASSERTION]: 并发申请只能成功一条: 404,404,404,404,404,404
+  
+  0 !== 1
+  
+      at TestContext.<anonymous> (file:///E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19189/04-verifier/api/workflow.test.mjs:140:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at api\workflow.test.mjs:153:1
+✖ 撤回、驳回理由校验、重新申请与批准 (7.1132ms)
+  TypeError: Cannot read properties of undefined (reading 'id')
+      at TestContext.<anonymous> (file:///E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19189/04-verifier/api/workflow.test.mjs:159:62)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at api\workflow.test.mjs:223:1
+✖ 观测草稿校验、版本冲突、边界值与提交完整性 (117.8143ms)
+  TypeError: Cannot read properties of undefined (reading 'id')
+      at TestContext.<anonymous> (file:///E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19189/04-verifier/api/workflow.test.mjs:228:31)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at api\workflow.test.mjs:310:1
+✖ 退回意见校验、修改重提、核验与已核验只读 (2.2296ms)
+  TypeError: Cannot read properties of undefined (reading 'id')
+      at TestContext.<anonymous> (file:///E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19189/04-verifier/api/workflow.test.mjs:315:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at api\workflow.test.mjs:373:1
+✖ 自审拒绝：SQL 夹具把认领与观测挂到协调员本人名下 (6.8379ms)
+  Error: no such table: claims
+      at TestContext.<anonymous> (file:///E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19189/04-verifier/api/workflow.test.mjs:380:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7) {
+    code: 'ERR_SQLITE_ERROR',
+    errcode: 1,
+    errstr: 'SQL logic error'
+  }
+
+test at api\workflow.test.mjs:393:1
+✖ 跨片区、游客与未登录的权限矩阵 (2.3405ms)
+  TypeError: Cannot read properties of undefined (reading 'id')
+      at TestContext.<anonymous> (file:///E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19189/04-verifier/api/workflow.test.mjs:398:26)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at api\workflow.test.mjs:412:1
+✖ 时钟推进后的日期边界与同认领同日唯一 (1.6761ms)
+  TypeError: Cannot read properties of undefined (reading 'id')
+      at TestContext.<anonymous> (file:///E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19189/04-verifier/api/workflow.test.mjs:414:31)
+      at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+
+test at ui\flow.test.mjs:62:1
+✖ 完整角色流程：筛选、登录、申请、审批、观测、退回重提、核验与冲突 (6532.7324ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(detailText.includes('游客仅可见公开巢箱与聚合进度'))
+  
+      at TestContext.<anonymous> (file:///E:/AI%E6%8E%A5%E5%8D%95/Clawhunt/delivery/work/19189/04-verifier/ui/flow.test.mjs:98:10)
+      at async Test.run (node:internal/test_runner/test:1054:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+预期失败已满足：feature 在 02-start 上失败（退出码 1）.

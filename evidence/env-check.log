@@ -1,0 +1,13 @@
+﻿SEED 02-start 第一次装载 counts={"zones":4,"users":8,"boxes":220,"seasons":3,"season_states":660,"season_records":272,"claims":0,"observations":0} digest=273a252ed1639428c77a19d28b7f850f39d8b1ccf55523649a6023113d1e0499
+SEED 02-start 重复装载同一文件 counts={"zones":4,"users":8,"boxes":220,"seasons":3,"season_states":660,"season_records":272,"claims":0,"observations":0} digest=273a252ed1639428c77a19d28b7f850f39d8b1ccf55523649a6023113d1e0499
+SEED 03-reference 装载 counts={"zones":4,"users":8,"boxes":220,"seasons":3,"season_states":660,"season_records":272,"claims":0,"observations":0} digest=273a252ed1639428c77a19d28b7f850f39d8b1ccf55523649a6023113d1e0499
+Node 22.22.2 | node:sqlite 可用 | 锁文件 存在
+PASS 环境可独立启动，重复装载得到同一组合成数据与同一摘要
+node : (node:44148) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+所在位置 行:1 字符: 287
++ ... ='D:\Temp'; node 04-verifier/env-check.mjs *> evidence/env-check.log; ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:44148) Ex...nge at any time:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(Use `node --trace-warnings ...` to show where the warning was created)

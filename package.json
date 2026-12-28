@@ -1,0 +1,21 @@
+{
+  "name": "yanxia-swift-19189",
+  "private": true,
+  "version": "1.0.0",
+  "description": "檐下·城市雨燕巢箱观测站：React + Node 功能开发题的五区交付包",
+  "workspaces": ["02-start", "03-reference", "04-verifier"],
+  "scripts": {
+    "build:start": "npm run build -w yanxia-start",
+    "build:reference": "npm run build -w yanxia-reference",
+    "verify:package": "node 04-verifier/package-check.mjs",
+    "verify:env": "node 04-verifier/env-check.mjs",
+    "seed": "node 02-start/scripts/seed.mjs",
+    "test:start:smoke": "node --test 02-start/test/smoke.test.mjs",
+    "test:start:regression": "node 04-verifier/run.mjs --target 02-start --suite regression --expect pass",
+    "test:start:feature": "node 04-verifier/run.mjs --target 02-start --suite feature --expect fail",
+    "test:reference": "node 04-verifier/run.mjs --target 03-reference --suite all --expect pass",
+    "test:mutants": "node 04-verifier/run-mutants.mjs",
+    "test:equivalent": "node 04-verifier/run-equivalent.mjs"
+  },
+  "engines": { "node": ">=22.5.0" }
+}
