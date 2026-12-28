@@ -1,0 +1,17 @@
+匿名访问实测（无令牌、无 Cookie）——补推后将再次复核
+REPO https://github.com/liaoyuqing/clawhunt-19189-yanxia-swift HTTP 200
+CODELOAD_TARBALL HTTP 200
+RAW README.md HTTP 200
+RAW 01-task/TASK.md HTTP 200
+RAW 03-reference/server/workflow.mjs HTTP 200
+RAW 04-verifier/REVIEW.md HTTP 404（首推遗漏，已修复 .gitignore 后补推）
+RAW evidence/reference-run.log HTTP 200
+RAW evidence/mutants.log HTTP 200
+RAW evidence/screenshots/04-conflict-keeps-input.png HTTP 200
+RAW 05-provenance/PROVENANCE.md HTTP 200
+RAW package-lock.json HTTP 200
+ABSENT_EXPECTED REQUIREMENT.md HTTP 404
+ABSENT_EXPECTED problem.json HTTP 404
+ABSENT_EXPECTED session-id.txt HTTP 404
+ABSENT_EXPECTED REVIEW.md HTTP 404
+ABSENT_EXPECTED 04-verifier/.work HTTP 404

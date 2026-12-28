@@ -6,10 +6,10 @@ data/
 *.sqlite-shm
 clean/
 .work/
-REVIEW.md
-REVIEW-ROUND-*.md
-BLOCKER.md
-REQUIREMENT.md
-problem.json
-session-id.txt
+/REVIEW.md
+/REVIEW-ROUND-*.md
+/BLOCKER.md
+/REQUIREMENT.md
+/problem.json
+/session-id.txt
 *.log.tmp
