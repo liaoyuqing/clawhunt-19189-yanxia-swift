@@ -82,7 +82,7 @@ npm start
 - 初始 workspace（02-start）：Express 4 + node:sqlite + React 18/Vite 5；路由只含 /api/auth/*、/api/me、/api/meta、/api/boxes、/api/boxes/:id、/api/progress；未实现写接口时统一 404 JSON。
 - 参考解（03-reference）：server/workflow.mjs 集中实现认领与观测状态机；写操作在 BEGIN IMMEDIATE 事务中执行带 version 与状态条件的 UPDATE；claims 的部分唯一索引保证同季同箱只有一条 pending/approved，observations 的 (claim_id, visit_date) 唯一索引保证同日唯一；箱详情按角色过滤 claims/observations 并返回 allowedActions；前端 App 使用 useReducer 管理快照，写操作后重取列表、进度与详情；ObservationCard 在 409 时保留本地输入并提示刷新。
 - 等价实现（04-verifier/equivalents/alt）：服务端所有写接口进入一条 Promise 串行队列，状态迁移用带 version 与状态条件的 UPDATE，未命中时再读当前行区分版本冲突与状态冲突，占用与同日唯一直接依赖唯一索引兜底；前端用 useState + 自定义乐观快照（先改本地 detail，再用服务端真值重取覆盖）。该实现通过同一套 16 项验收。
-- 性能观察：GET /api/boxes 的响应头 X-Yanxia-Queries 给出该请求 SQL 次数；参考解与等价实现均为 4 次；7 次请求耗时记录在 evidence/reference-run.log 与 evidence/alt-run.log，验收采用宽松上限（中位 < 1.5 秒、最大 < 2.5 秒），不设易抖阈值。
+- 性能观察：GET /api/boxes 的响应头 X-Yanxia-Queries 给出该请求 SQL 次数；片区筛选列表为 4 次、完整 220 箱列表为 3 次。验收套件记录 7 次请求（evidence/reference-run.log 与 evidence/alt-run.log，中位 < 1.5 秒、最大 < 2.5 秒的宽松上限）；另对完整 220 箱列表做 9 次实测：参考解 SQL 3 次、中位 8.66ms、最大 90.47ms（首次冷启动），等价实现 SQL 3 次、中位 8.33ms、最大 23.43ms，见 evidence/perf-220.log。
 
 ## 证据文件（本仓库）
 
@@ -91,7 +91,7 @@ npm start
 - evidence/regression-start.log、evidence/regression-reference.log：回归输出。
 - evidence/feature-start.log：新功能套件在初始 workspace 上预期失败的输出。
 - evidence/mutants.log：9 个变异体全部被捕获的摘要（含各自失败用例名）。
-- evidence/package-check.log、evidence/env-check.log、evidence/smoke-start.log、evidence/reference-test.log、evidence/seed-digests.txt、evidence/alt-run.log。
+- evidence/package-check.log、evidence/env-check.log、evidence/smoke-start.log、evidence/reference-test.log、evidence/seed-digests.txt、evidence/alt-run.log、evidence/perf-220.log、evidence/clean-copy-run.log、evidence/anonymous-access.log。
 - evidence/screenshots/：参考解 UI 流程的 7 张真实截图（游客详情、审批后、志愿者草稿、冲突保留输入、已退回、已核验、志愿者最终只读视图）。
 - evidence/checks/ac-states.log：AC 与证据/命令的对照记录。
 
