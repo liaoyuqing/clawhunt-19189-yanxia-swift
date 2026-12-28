@@ -46,6 +46,7 @@
 - 03-reference：regression 4/4、API 11/11、UI 1/1，全部通过，退出码 0，见 evidence/reference-run.log；包级自检 3/3，见 evidence/reference-test.log。
 - 等价实现：全部 16/16 通过，见 evidence/alt-run.log。
 - 变异体：9/9 被捕获，见 evidence/mutants.log。
+- 换行可复现性（REVIEW-ROUND-1 修复）：根 .gitattributes 设 * text=auto eol=lf 固定检出换行；run-mutants.mjs 复制参考解后把文本源码归一为 LF，mutants/definitions.mjs 的 patch() 读入也先做 CRLF→LF 归一、统一以 LF 写回。修复后在默认 core.autocrlf=true 的干净 clone 与人为转 CRLF 的工作树副本上分别复跑变异体，结果均为 9/9 caught、退出 0（日志由交付侧保留并记录于交付 REVIEW.md）。
 - API 性能观察：参考解 7 次 GET /api/boxes?zone=1（55 箱），SQL 次数 4，中位与最大耗时见 evidence/reference-run.log 的 PERF 行；等价实现同为 4 次 SQL，见 evidence/alt-run.log。
 
 ## 5. 缺陷、缺口与限制

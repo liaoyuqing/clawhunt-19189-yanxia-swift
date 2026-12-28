@@ -4,7 +4,8 @@ import path from 'node:path';
 
 function patch(root, rel, edits) {
   const file = path.join(root, rel);
-  let text = fs.readFileSync(file, 'utf8');
+  // 读入即把 CRLF 归一为 LF，写回统一用 LF：与检出换行（core.autocrlf）无关，补丁正则不因换行失配。
+  let text = fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n');
   for (const edit of edits) {
     if (typeof edit.from === 'string') {
       if (!text.includes(edit.from)) throw new Error('变异补丁未命中（' + rel + '）: ' + edit.from.slice(0, 80));
@@ -14,7 +15,7 @@ function patch(root, rel, edits) {
       text = text.replace(edit.from, edit.to);
     }
   }
-  fs.writeFileSync(file, text);
+  fs.writeFileSync(file, text, 'utf8');
 }
 
 export const MUTANTS = [

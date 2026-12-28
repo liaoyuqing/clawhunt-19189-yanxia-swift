@@ -5,6 +5,7 @@ data/
 *.sqlite-wal
 *.sqlite-shm
 clean/
+/clean-*/
 .work/
 /REVIEW.md
 /REVIEW-ROUND-*.md

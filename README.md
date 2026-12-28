@@ -18,6 +18,7 @@
 - Node.js 22.5 及以上（使用内置 node:sqlite，实测 Node 22.22.2）。
 - npm（实测 11.12.1）；安装依赖时需要访问 npm 注册表，运行与验收不需要外网。
 - 验收浏览器：Playwright 会在首次使用时查找本机缓存的 Chromium；也可用环境变量 YANXIA_CHROME 指向本机 Chromium 可执行文件，或执行 npx playwright install chromium 安装。
+- 换行与跨平台复现：仓库根 .gitattributes 设定 * text=auto eol=lf，Windows 默认 core.autocrlf=true 克隆同样检出 LF；变异体验证脚本（04-verifier/run-mutants.mjs 与 mutants/definitions.mjs）对复制出的文本源码再做 CRLF→LF 归一，因此处于 CRLF 工作树时也能得到与 LF 一致的变异体结果。
 
 ## 快速开始
 

@@ -13,6 +13,23 @@ const WORK = path.join(HERE, '.work', 'mutants');
 fs.rmSync(WORK, { recursive: true, force: true });
 fs.mkdirSync(WORK, { recursive: true });
 
+const TEXT_FILE = /\.(mjs|cjs|js|jsx|json|md|txt|sql|html|css)$/i;
+
+// Windows 默认 core.autocrlf=true 的 clone 会把源码检出为 CRLF；复制参考解后统一把文本源码归一为 LF，
+// 让变异体注入与断言结果与检出换行无关（仓库同时用 .gitattributes 固定检出为 LF）。
+function normalizeTextTree(dir) {
+  for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+    const abs = path.join(dir, ent.name);
+    if (ent.isDirectory()) {
+      if (ent.name === 'node_modules' || ent.name === '.git') continue;
+      normalizeTextTree(abs);
+    } else if (ent.isFile() && TEXT_FILE.test(ent.name)) {
+      const raw = fs.readFileSync(abs, 'utf8');
+      if (raw.indexOf('\r\n') !== -1) fs.writeFileSync(abs, raw.replace(/\r\n/g, '\n'), 'utf8');
+    }
+  }
+}
+
 function copyReference(dest) {
   fs.cpSync(REFERENCE, dest, {
     recursive: true,
@@ -23,6 +40,7 @@ function copyReference(dest) {
       return !['node_modules', 'data', 'dist', 'test', 'web', '.git'].includes(top);
     }
   });
+  normalizeTextTree(dest);
 }
 
 let survived = 0;
